@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Booking - กิจกรรม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sriracha&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #F0F8FF; 
+            --secondary-color: #5C5C5C; 
+            --accent-color: #FFC0CB; 
+            --form-bg-color: #FFFFFF; 
+            --input-bg-color: #F8F8FF; 
+            --button-submit: #28A745; 
+            --button-reset: #D3D3D3; 
+            --error-text: #DC3545;
+            --error-bg: #F8D7DA; 
+            --header-color: #006699; 
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--form-bg-color);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--accent-color);
+        }
+
+        h2 {
+            font-family: 'Sriracha', cursive;
+            text-align: center;
+            color: var(--header-color);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+            box-sizing: border-box;
+            background-color: var(--input-bg-color);
+            color: var(--secondary-color);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--button-submit);
+            box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--button-submit);
+            color: var(--form-bg-color);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: #218838; 
+            transform: translateY(-2px);
+        }
+
+        button[type="reset"] {
+            background-color: var(--button-reset);
+            color: var(--secondary-color);
+            margin-top: 10px;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #B0B0B0;
+        }
+
+        .error-message {
+            color: var(--error-text);
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: var(--error-bg);
+            border: 1px solid var(--error-text);
+            display: none;
+            font-weight: 700;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background-color: var(--form-bg-color);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 3px solid var(--accent-color);
+            max-width: 450px;
+            width: 90%;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-content h3 {
+            font-family: 'Sriracha', cursive;
+            color: var(--header-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .popup-content p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .close-btn {
+            background-color: var(--button-submit);
+            color: var(--form-bg-color);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .close-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>จองตั๋วกิจกรรม</h2>
+        <form id="bookingform">
+            <div class="form-group">
+                <label for="fullname">ชื่อ-นามสกุล:</label>
+                <input type="text" id="fullname" placeholder="กรุณาใส่ชื่อ-นามสกุล" pattern="^[ก-๙a-zA-Z\s.-]{2,50}$" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">เบอร์โทรศัพท์:</label>
+                <input type="text" id="phone" placeholder="กรุณาใส่เบอร์โทรศัพท์ (0xxxxxxxx)" pattern="^0[0-9]{9}$" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ticketType">ประเภทตั๋ว:</label>
+                <select name="ticketType" id="ticketType" required>
+                    <option value="" selected disabled>- เลือกประเภทตั๋ว -</option>
+                    <option value="standard">Standard Pass</option>
+                    <option value="vip">VIP Pass</option>
+                    <option value="premium">Premium Pass</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="seats">จำนวนที่นั่ง:</label>
+                <input type="number" id="seats" name="seats" min="1" max="5" placeholder="จำนวนที่นั่ง" required>
+            </div>
+            
+            <p id="error-message" class="error-message">
+                <span id="error-text"></span>
+            </p>
+            
+            <button type="submit">ยืนยันการจอง</button>
+            <button type="reset">รีเซตข้อมูล</button>
+        </form>
+    </div>
+
+    <div id="success-popup" class="popup-overlay">
+        <div class="popup-content">
+            <h3>จองตั๋วกิจกรรมสำเร็จ!</h3>
+            <p id="result-message"></p>
+            <button class="close-btn">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('bookingform');
+        const successPopup = document.getElementById('success-popup');
+        const resultMessage = document.getElementById('result-message');
+        const closeBtn = document.querySelector('.close-btn');
+        const seatsInput = document.getElementById('seats');
+        const ticketTypeInput = document.getElementById('ticketType');
+        const errorMessage = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const ticketType = ticketTypeInput.value;
+            const quantity = parseInt(seatsInput.value);
+
+            errorMessage.style.display = 'none';
+            seatsInput.style.borderColor = '#DDDDDD';
+
+            if ((ticketType === "vip" || ticketType === "premium") && quantity > 2) {
+                errorMessage.style.display = 'block';
+                errorText.innerHTML = "จำนวนที่นั่งสำหรับตั๋ว VIP และ Premium ไม่สามารถเกิน 2 ที่นั่งได้";
+                seatsInput.style.borderColor = 'var(--error-text)';
+                return;
+            }
+
+            let ticketName = "";
+            switch (ticketType) {
+                case "standard":
+                    ticketName = "Standard Pass";
+                    break;
+                case "vip":
+                    ticketName = "VIP Pass";
+                    break;
+                case "premium":
+                    ticketName = "Premium Pass";
+                    break;
+            }
+
+            resultMessage.innerHTML = `
+                ชื่อ: <strong>${fullname}</strong><br>
+                เบอร์โทร: <strong>${phone}</strong><br>
+                ประเภทตั๋ว: <strong>${ticketName}</strong><br>
+                จำนวนที่นั่ง: <strong>${quantity}</strong>
+            `;
+            
+            successPopup.style.display = 'flex';
+        });
+
+        closeBtn.addEventListener('click', function() {
+            successPopup.style.display = 'none';
+            form.reset();
+        });
+
+        successPopup.addEventListener('click', function(event) {
+            if (event.target === successPopup) {
+                successPopup.style.display = 'none';
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
